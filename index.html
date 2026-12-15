@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillSwap</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>SkillSwap</h1>
+    <p>Teach one hour. Learn one hour. <strong id="roll"></strong></p>
+  </div>
+  <div class="who">
+    <label for="user">Acting as</label>
+    <select id="user"></select>
+    <span class="bal" id="bal"></span>
+    <button class="ghost" id="reset">Reset demo</button>
+  </div>
+</header>
+<nav id="nav">
+  <button data-v="market">Marketplace</button>
+  <button data-v="wallet">Wallet</button>
+  <button data-v="sessions">My Sessions</button>
+  <button data-v="mentor">Mentor Desk</button>
+</nav>
+<div id="toast" role="alert"></div>
+<main>
+  <section id="market">
+    <div class="filters">
+      <label>Search<input id="q" placeholder="Title or mentor"></label>
+      <label>Category<select id="cat"></select></label>
+      <label>Level<select id="lvl"></select></label>
+      <label>Sort by
+        <select id="sort">
+          <option value="">Default</option>
+          <option value="costA">Credits: low to high</option>
+          <option value="costD">Credits: high to low</option>
+          <option value="rateD">Rating: high to low</option>
+          <option value="rateA">Rating: low to high</option>
+        </select>
+      </label>
+    </div>
+    <div id="cards" class="grid"></div>
+  </section>
+  <section id="wallet"></section>
+  <section id="sessions"></section>
+  <section id="mentor"></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
