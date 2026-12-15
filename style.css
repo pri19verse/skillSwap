@@ -1,45 +1,109 @@
-:root{--ink:#10343d;--paper:#f4f7f7;--card:#fff;--line:#cfdcde;--teal:#0f6b78;--amber:#f2b134;--bad:#b3261e;--good:#17693a}
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap');
+
+:root{
+  --ink:#3b0f2c;--paper:#fff1f6;--card:#fff;--line:#f1d5e2;
+  --teal:#c2185b;--teal-dark:#9c1349;--teal-soft:#fde4ee;
+  --amber:#f2b134;--amber-soft:#fdf0d3;
+  --bad:#b3261e;--bad-soft:#fbe0de;--good:#17693a;--good-soft:#d9f2e3;
+  --muted:#85566d;
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --shadow:0 1px 2px rgba(59,15,44,.06),0 6px 18px -8px rgba(59,15,44,.18);
+}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--paper)}
-header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--ink);color:#fff}
-header h1{margin:0;font-size:1.9rem;letter-spacing:-.02em}
-header p{margin:0;color:#b9d3d8}
+body{margin:0;font:16px/1.55 'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--paper)}
+
+/* ---------- Header: concentric "ripples" = skills swapping between people ---------- */
+header{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:22px 24px;color:#fff;
+  background:repeating-radial-gradient(circle at 100% 0,rgba(255,255,255,.07) 0 1px,transparent 1px 24px),var(--ink)}
+header h1{margin:0;font:800 clamp(1.6rem,4vw,2.3rem)/1.1 var(--display);letter-spacing:-.03em}
+header p{margin:4px 0 0;color:#f0c3d8}
 #roll{color:var(--amber)}
-.who{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.bal{background:var(--amber);color:var(--ink);font-weight:700;padding:4px 12px;border-radius:99px}
-nav{display:flex;overflow-x:auto;background:#fff;border-bottom:2px solid var(--line)}
-nav button{flex:1;min-width:110px;padding:12px;border:0;background:none;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;border-bottom:4px solid transparent}
-nav button.on{border-bottom-color:var(--teal);color:var(--teal)}
-main{max-width:1100px;margin:0 auto;padding:16px}
-section{display:none}section.on{display:block}
-label{display:flex;flex-direction:column;font-size:.85rem;font-weight:600;gap:4px}
+.who{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* Credit balance styled like a coin */
+.bal{display:inline-flex;align-items:center;gap:8px;background:var(--amber);color:var(--ink);font-weight:700;padding:5px 14px 5px 8px;border-radius:99px;font-variant-numeric:tabular-nums}
+.bal::before{content:"";width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,var(--amber) 0 3px,transparent 3.5px),var(--ink);box-shadow:inset 0 0 0 2px rgba(59,15,44,.35)}
+
+/* ---------- Navigation: sticky pill tabs ---------- */
+nav{position:sticky;top:0;z-index:4;display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav button{flex:1;min-width:110px;padding:10px 14px;border:0;border-radius:99px;background:none;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
+nav button:hover{background:var(--teal-soft)}
+nav button.on{background:var(--teal);color:#fff}
+
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}
+section{display:none}
+section.on{display:block;animation:in .2s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- Form controls ---------- */
+label{display:flex;flex-direction:column;font-size:.85rem;font-weight:600;gap:5px;color:var(--ink)}
 input,select,button{font:inherit}
-input,select{padding:8px;border:1px solid var(--line);border-radius:6px;background:#fff;min-width:0}
-button{padding:8px 14px;border:0;border-radius:6px;background:var(--teal);color:#fff;font-weight:600;cursor:pointer}
-button:disabled{background:#9aa;cursor:not-allowed}
-button.ghost{background:transparent;border:1px solid #6f9aa3}
+input,select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;min-width:0;transition:border-color .15s,box-shadow .15s}
+input:hover,select:hover{border-color:#e3a9c3}
+input:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(194,24,91,.2)}
+button{padding:10px 18px;border:0;border-radius:10px;background:var(--teal);color:#fff;font-weight:600;cursor:pointer;transition:background .15s,transform .05s}
+button:hover:not(:disabled){background:var(--teal-dark)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{background:#c9aebb;cursor:not-allowed}
+button.ghost{background:transparent;border:1px solid currentColor;color:inherit;opacity:.85}
+button.ghost:hover:not(:disabled){background:rgba(255,255,255,.16);opacity:1}
 button.danger{background:var(--bad)}
+button.danger:hover:not(:disabled){background:#8f1f19}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
-.card,.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
-.card h3{margin:0}.card p{margin:6px 0}
-.card .row{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-.muted{color:#56737a;font-size:.9rem}
-.tag{display:inline-block;background:#e3eef0;border-radius:4px;padding:1px 8px;margin:0 4px 4px 0;font-size:.8rem}
-.full{display:inline-block;margin-top:8px;color:var(--bad);font-weight:700}
-.cost{font-weight:700;color:var(--teal)}
-.big{font-size:2.6rem;font-weight:800;margin:0}
+
+/* ---------- Browse: filters + skill cards ---------- */
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card,.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.card{display:flex;flex-direction:column;border-top:4px solid var(--teal)}
+.card h3{margin:0;font:700 1.15rem/1.25 var(--display);letter-spacing:-.01em}
+.card p{margin:6px 0}
+.card .row{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:12px}
+.muted{color:var(--muted);font-size:.9rem}
+.tag{display:inline-block;background:var(--teal-soft);color:var(--teal-dark);border-radius:99px;padding:2px 10px;margin:0 4px 4px 0;font-size:.8rem;font-weight:600}
+.full{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:99px;background:var(--bad-soft);color:var(--bad);font-weight:700;font-size:.85rem}
+
+/* Cost chip: a small credit token */
+.cost{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:99px;background:var(--amber-soft);color:#7a5200;font-weight:700;font-variant-numeric:tabular-nums}
+.cost::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 2px #fff,0 0 0 3px var(--amber)}
+
+.big{font:800 2.8rem/1.1 var(--display);margin:0;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+/* ---------- Tables ---------- */
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow)}
 table{width:100%;border-collapse:collapse;background:#fff}
-th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);font-size:.92rem;vertical-align:top}
-.wrap{overflow-x:auto}
-.plus{color:var(--good);font-weight:700}.minus{color:var(--bad);font-weight:700}
-.st{font-weight:700}.st.Booked{color:var(--teal)}.st.Completed{color:var(--good)}.st.Cancelled{color:var(--bad)}
-.empty{padding:24px;text-align:center;color:#56737a;background:#fff;border:1px dashed var(--line);border-radius:10px}
-form.box{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px}
-form.box h3{grid-column:1/-1;margin:0}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);font-size:.92rem;vertical-align:top}
+th{background:#fdf3f7;color:var(--muted);font-weight:600;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fff8fb}
+.plus,.minus{font-weight:700;font-variant-numeric:tabular-nums}
+.plus{color:var(--good)}.minus{color:var(--bad)}
+
+/* Booking status pills */
+.st{display:inline-block;padding:1px 10px;border-radius:99px;font-weight:700;font-size:.85rem}
+.st.Booked{color:var(--teal-dark);background:var(--teal-soft)}
+.st.Completed{color:var(--good);background:var(--good-soft)}
+.st.Cancelled{color:var(--bad);background:var(--bad-soft)}
+
+.empty{padding:32px 24px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #e3a9c3;border-radius:14px}
+
+/* ---------- Forms ---------- */
+form.box{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
+form.box h3{grid-column:1/-1;margin:0;font:700 1.2rem var(--display)}
 form.box button{grid-column:1/-1}
-h2{margin:20px 0 8px}
-#toast{position:sticky;top:0;z-index:5;display:none;margin:0;padding:12px 20px;font-weight:600}
-#toast.ok{display:block;background:#d9f2e3;color:var(--good)}
-#toast.err{display:block;background:#fbe0de;color:var(--bad)}
+h2{margin:28px 0 10px;font:800 1.5rem/1.2 var(--display);letter-spacing:-.02em}
+
+/* ---------- Toast ---------- */
+#toast{position:sticky;top:0;z-index:5;display:none;margin:0;padding:12px 24px;font-weight:600;border-left:6px solid currentColor}
+#toast.ok{display:block;background:var(--good-soft);color:var(--good)}
+#toast.err{display:block;background:var(--bad-soft);color:var(--bad)}
+
+/* ---------- Small screens & motion ---------- */
+@media (max-width:560px){
+  header{padding:18px 16px}
+  main{padding:16px 12px 40px}
+  .big{font-size:2.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
